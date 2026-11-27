@@ -4,18 +4,83 @@
 int opcao = -1;
 float saldo, despesa, receita;
 int total = 0;
-
-struct Transacao {
+//Struct necessario para organizar os itens
+typedef struct {
     int id;
     char nome[50];
     float valor;
     char data[11];
     char tipo[11];
-};
-struct Transacao transacoes[100];
+} Transacao;
+
+//Limitante de total de transacoes
+Transacao transacoes[100];
+
+#define MAX_TRANSACOES 100
+//historico de transacoes
+Transacao historico[MAX_TRANSACOES];
+int totalTransacoes = 0;
+
+//sistema geral de salvamento
+void saveData()
+{
+    FILE *arquivo = fopen("MoneyKeeper.dat", "wb");
+    if (arquivo == NULL)
+    {
+        printf("ERROR, FILE DO NOT OPEN\n");
+        return;
+    }
+     // Grava o contador
+    fwrite(&total, sizeof(total), 1, arquivo);
+
+    // Grava todas as transações
+    fwrite(transacoes, sizeof(Transacao), total, arquivo);
+
+    // Fecha o arquivo
+    fclose(arquivo);
+
+}
+//sistema geral pra LOAD. 
+void loadData()
+{
+    FILE *arquivo = fopen("MoneyKeeper.dat", "rb");
+    if (arquivo == NULL)
+    {
+        return;
+    }
+    if (fread(&total, sizeof(total), 1, arquivo) != 1)
+{
+    total = 0;
+    fclose(arquivo);
+    return;
+}
+    if (total < 0 || total > MAX_TRANSACOES)
+{
+    total = 0;
+    fclose(arquivo);
+    return;
+}
+    if (fread(transacoes, sizeof(Transacao), total, arquivo) != total)
+{
+    total = 0;
+    fclose(arquivo);
+    return;
+}
+
+    fclose(arquivo);
+    
+}
+
+
+
+
+
+
 
 int main()
 {
+    loadData();
+
     char confirmar;
 
     while (opcao != 0) 
@@ -102,6 +167,7 @@ int main()
                     break;
                 
                 case 0:
+                    saveData();
                     printf("Saindo do programa\n");
                     break;
 
