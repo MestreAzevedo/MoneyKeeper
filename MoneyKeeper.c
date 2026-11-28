@@ -21,6 +21,33 @@ Transacao transacoes[100];
 Transacao historico[MAX_TRANSACOES];
 int totalTransacoes = 0;
 
+//listando as transações
+void listarTransacoes()
+    {
+        if (total == 0)
+        {
+            printf("Total de zero transações na lista");
+        } 
+        
+        else 
+        {
+            for (int i = 0; i < total; i++)
+            {
+
+            printf("id: %d\n", transacoes[i].id);
+            printf("nome: %s\n", transacoes[i].nome);
+            printf("valor: %f\n", transacoes[i].valor);
+            printf("data: %s\n", transacoes[i].data);
+            printf("tipo: %s\n",transacoes[i].tipo);
+            printf("\n ************************************************ \n");
+            }
+            
+
+        }
+        
+    }
+
+
 //sistema geral de salvamento
 void saveData()
 {
@@ -86,7 +113,7 @@ int main()
     while (opcao != 0) 
     {
 
-        printf ( "Selecione uma das opções abaixo \n 1 - Registrar receita \n 2 - Registrar despesa \n 3 - Consultar saldo \n 0 - Sair \n");
+        printf ( "Selecione uma das opções abaixo \n 1 - Registrar receita \n 2 - Registrar despesa \n 3 - Consultar saldo \n 4 - Listar Transacoes \n 0 - Sair \n");
         
         if (scanf("%d", &opcao) != 1)
         {
@@ -165,7 +192,10 @@ int main()
                     printf("consultar saldo.\n");
                     printf("Seu saldo é: R$ %.2f\n", saldo);
                     break;
-                
+                    
+                case 4:
+                    listarTransacoes();
+                    break;
                 case 0:
                     saveData();
                     printf("Saindo do programa\n");
