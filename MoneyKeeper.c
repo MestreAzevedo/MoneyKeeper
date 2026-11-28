@@ -34,12 +34,15 @@ void listarTransacoes()
             for (int i = 0; i < total; i++)
             {
 
-            printf("id: %d\n", transacoes[i].id);
-            printf("nome: %s\n", transacoes[i].nome);
-            printf("valor: %f\n", transacoes[i].valor);
-            printf("data: %s\n", transacoes[i].data);
-            printf("tipo: %s\n",transacoes[i].tipo);
-            printf("\n ************************************************ \n");
+                printf("\n");
+                printf("\n======================================================\n");
+                printf("id: %d\n", transacoes[i].id);
+                printf("nome: %s\n", transacoes[i].nome);
+                printf("valor: %f\n", transacoes[i].valor);
+                printf("data: %s\n", transacoes[i].data);
+                printf("tipo: %s\n",transacoes[i].tipo);
+                printf("\n======================================================\n");
+                printf("\n");
             }
             
 
